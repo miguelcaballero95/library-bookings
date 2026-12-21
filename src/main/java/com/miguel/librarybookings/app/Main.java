@@ -10,8 +10,8 @@ public class Main {
         Book book2 = new Book(1, "Effective Java", "Joshua Bloch");
         Member member = new Member(0, "John Doe", "john.doe@example.com");
 
-        System.out.println("Book 1: " + book1.toString());
-        System.out.println("Book 2: " + book2.toString());
-        System.out.println("Member: " + member.toString());
+        System.out.println("Book 1: " + book1);
+        System.out.println("Book 2: " + book2);
+        System.out.println("Member: " + member);
     }
 }
