@@ -1,4 +1,4 @@
-package com.miguel;
+package com.miguel.librarybookings;
 
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
