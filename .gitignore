@@ -1,0 +1,17 @@
+# Maven build output
+target/
+
+# Compiled files / logs
+*.class
+*.log
+
+# IDEs
+.vscode/
+.idea/
+*.iml
+
+# macOS
+.DS_Store
+
+# Local secrets
+.env
