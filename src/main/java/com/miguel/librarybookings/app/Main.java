@@ -8,12 +8,13 @@ import com.miguel.librarybookings.model.Booking;
 import com.miguel.librarybookings.model.Member;
 import com.miguel.librarybookings.repository.BookRepository;
 import com.miguel.librarybookings.repository.InMemoryBookRepository;
+import com.miguel.librarybookings.repository.LoggingBookRepository;
 
 public class Main {
     public static void main(String[] args) {
         System.out.println("LibraryBookings is running");
 
-        BookRepository bookRepository = new InMemoryBookRepository();
+        BookRepository bookRepository = new LoggingBookRepository(new InMemoryBookRepository());
 
         Book book1 = new Book(0, "Clean Code", "Robert C. Martin");
         Book book2 = new Book(1, "Effective Java", "Joshua Bloch");
@@ -37,6 +38,7 @@ public class Main {
 
     public static void printBooks(BookRepository repository) {
         System.out.println("Using: " + repository.getClass().getSimpleName());
+        System.out.println("Total books: " + repository.count());
         List<Book> books = repository.findAll();
         for (Book book : books) {
             System.out.println(book);
