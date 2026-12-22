@@ -1,0 +1,51 @@
+package com.miguel.librarybookings.app;
+
+import java.util.Scanner;
+
+import com.miguel.librarybookings.model.Book;
+import com.miguel.librarybookings.service.BookService;
+
+public class BookController {
+
+    private final BookService bookService;
+    private final Scanner scanner = new Scanner(System.in);
+
+    public BookController(BookService bookService) {
+        this.bookService = bookService;
+    }
+
+    public void run() {
+
+        boolean running = true;
+        while (running) {
+            System.out.println("1) List books");
+            System.out.println("2) Add book");
+            System.out.println("0) Exit");
+            System.out.print("> ");
+            String option = scanner.nextLine();
+            switch (option) {
+                case "1" -> listBooks();
+                case "2" -> addBook();
+                case "0" -> running = false;
+                default -> System.out.println("Invalid option");
+            }
+        }
+    }
+
+    private void listBooks() {
+        for (Book book : bookService.getAllBooks()) {
+            System.out.println(book);
+        }
+    }
+
+    private void addBook() {
+        System.out.print("Id: ");
+        int id = Integer.parseInt(scanner.nextLine());
+        System.out.print("Title: ");
+        String title = scanner.nextLine();
+        System.out.print("Author: ");
+        String author = scanner.nextLine();
+        Book book = new Book(id, title, author);
+        bookService.addBook(book);
+    }
+}
