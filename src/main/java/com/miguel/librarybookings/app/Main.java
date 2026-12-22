@@ -22,10 +22,7 @@ public class Main {
         bookRepository.save(book1);
         bookRepository.save(book2);
 
-        List<Book> books = bookRepository.findAll();
-        for (Book book : books) {
-            System.out.println(book);
-        }
+        printBooks(bookRepository);
 
         System.out.println(member);
 
@@ -36,5 +33,13 @@ public class Main {
         System.out.println("Booking 1: " + booking1);
         System.out.println("Booking 2: " + booking2);
 
+    }
+
+    public static void printBooks(BookRepository repository) {
+        System.out.println("Using: " + repository.getClass().getSimpleName());
+        List<Book> books = repository.findAll();
+        for (Book book : books) {
+            System.out.println(book);
+        }
     }
 }
