@@ -1,5 +1,7 @@
 package com.miguel.librarybookings.model;
 
+import java.util.Objects;
+
 public class Book {
     private final long id;
     private final String title;
@@ -31,7 +33,21 @@ public class Book {
 
     @Override
     public String toString() {
-        return title + " by " + author + " [" + status + "]";
+        return "Book[id=" + id + ", title=" + title + ", author=" + author + ", status=" + status + "]";
+    }
+
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj)
+            return true;
+        if (!(obj instanceof Book other))
+            return false;
+        return this.id == other.id;
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(id);
     }
 }
 
