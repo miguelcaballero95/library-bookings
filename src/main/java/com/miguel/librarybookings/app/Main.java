@@ -9,21 +9,23 @@ import com.miguel.librarybookings.model.Member;
 import com.miguel.librarybookings.repository.BookRepository;
 import com.miguel.librarybookings.repository.InMemoryBookRepository;
 import com.miguel.librarybookings.repository.LoggingBookRepository;
+import com.miguel.librarybookings.service.BookService;
 
 public class Main {
     public static void main(String[] args) {
         System.out.println("LibraryBookings is running");
 
         BookRepository bookRepository = new LoggingBookRepository(new InMemoryBookRepository());
+        BookService bookService = new BookService(bookRepository);
 
         Book book1 = new Book(0, "Clean Code", "Robert C. Martin");
         Book book2 = new Book(1, "Effective Java", "Joshua Bloch");
         Member member = new Member(0, "John Doe", "john.doe@example.com");
 
-        bookRepository.save(book1);
-        bookRepository.save(book2);
+        bookService.addBook(book1);
+        bookService.addBook(book2);
 
-        printBooks(bookRepository);
+        printBooks(bookService);
 
         System.out.println(member);
 
@@ -36,10 +38,9 @@ public class Main {
 
     }
 
-    public static void printBooks(BookRepository repository) {
-        System.out.println("Using: " + repository.getClass().getSimpleName());
-        System.out.println("Total books: " + repository.count());
-        List<Book> books = repository.findAll();
+    public static void printBooks(BookService service) {
+        System.out.println("Total books: " + service.getAllBooks().size());
+        List<Book> books = service.getAllBooks();
         for (Book book : books) {
             System.out.println(book);
         }
