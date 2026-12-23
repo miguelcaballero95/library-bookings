@@ -3,6 +3,7 @@ package com.miguel.librarybookings.service;
 import java.util.ArrayList;
 import java.util.List;
 
+import com.miguel.librarybookings.exception.BookNotFoundException;
 import com.miguel.librarybookings.model.Book;
 import com.miguel.librarybookings.repository.BookRepository;
 
@@ -32,5 +33,15 @@ public class BookService {
         List<Book> sortedBooks = new ArrayList<>(this.getAllBooks());
         sortedBooks.sort(new BookAuthorComparator());
         return sortedBooks;
+    }
+
+    public Book getBookById(Long id) {
+        for (Book b : bookRepository.findAll()) {
+            if (b.getId() == id) {
+                return b;
+            }
+        }
+
+        throw new BookNotFoundException(id);
     }
 }
