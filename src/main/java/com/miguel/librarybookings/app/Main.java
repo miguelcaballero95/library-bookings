@@ -16,7 +16,6 @@ public class Main {
 
         Book book1 = new Book(0, "Clean Code", "Robert C. Martin");
         Book book2 = new Book(1, "Effective Java", "Joshua Bloch");
-        // Member member = new Member(0, "John Doe", "john.doe@example.com");
 
         bookService.addBook(book1);
         bookService.addBook(book2);
