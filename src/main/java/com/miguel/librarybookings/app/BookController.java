@@ -37,7 +37,13 @@ public class BookController {
 
     private void addBook() {
         System.out.print("Id: ");
-        int id = Integer.parseInt(scanner.nextLine());
+        int id;
+        try {
+            id = Integer.parseInt(scanner.nextLine());
+        } catch (NumberFormatException e) {
+            System.out.println("Id must be a number");
+            return;
+        }
         System.out.print("Title: ");
         String title = scanner.nextLine();
         System.out.print("Author: ");
