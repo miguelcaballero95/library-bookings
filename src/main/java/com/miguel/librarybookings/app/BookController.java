@@ -1,5 +1,6 @@
 package com.miguel.librarybookings.app;
 
+import java.util.List;
 import java.util.Scanner;
 
 import com.miguel.librarybookings.model.Book;
@@ -18,23 +19,19 @@ public class BookController {
 
         boolean running = true;
         while (running) {
-            System.out.println("1) List books");
+            System.out.println("1) List books by title");
             System.out.println("2) Add book");
+            System.out.println("3) List books by author");
             System.out.println("0) Exit");
             System.out.print("> ");
             String option = scanner.nextLine();
             switch (option) {
-                case "1" -> listBooks();
+                case "1" -> printBooks(bookService.getBooksSortedByTitle());
                 case "2" -> addBook();
+                case "3" -> printBooks(bookService.getBooksSrotedByAuthor());
                 case "0" -> running = false;
                 default -> System.out.println("Invalid option");
             }
-        }
-    }
-
-    private void listBooks() {
-        for (Book book : bookService.getAllBooks()) {
-            System.out.println(book);
         }
     }
 
@@ -47,5 +44,11 @@ public class BookController {
         String author = scanner.nextLine();
         Book book = new Book(id, title, author);
         bookService.addBook(book);
+    }
+
+    private void printBooks(List<Book> books) {
+        for (Book book : books) {
+            System.out.println(book);
+        }
     }
 }

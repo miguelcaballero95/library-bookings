@@ -2,7 +2,7 @@ package com.miguel.librarybookings.model;
 
 import java.util.Objects;
 
-public class Book {
+public class Book implements Comparable<Book> {
     private final long id;
     private final String title;
     private final String author;
@@ -48,6 +48,11 @@ public class Book {
     @Override
     public int hashCode() {
         return Objects.hash(id);
+    }
+
+    @Override
+    public int compareTo(Book o) {
+        return this.title.compareTo(o.title);
     }
 }
 
