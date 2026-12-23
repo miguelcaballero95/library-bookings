@@ -22,10 +22,5 @@ public class Main {
 
         bookController.run();
 
-        // Booking booking1 = new Booking(0, book1, member, LocalDate.now(),
-        // LocalDate.now().plusDays(14));
-        // Booking booking2 = new Booking(1, book2, member, LocalDate.of(2026, 11, 1),
-        // LocalDate.of(2026, 11, 01).plusDays(14));
-
     }
 }
