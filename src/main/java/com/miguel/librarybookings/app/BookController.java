@@ -27,26 +27,29 @@ public class BookController {
             System.out.println("0) Exit");
             System.out.print("> ");
             String option = scanner.nextLine();
-            switch (option) {
-                case "1" -> printBooks(bookService.getBooksSortedByTitle());
-                case "2" -> addBook();
-                case "3" -> printBooks(bookService.getBooksSrotedByAuthor());
-                case "4" -> findBook();
-                case "0" -> running = false;
-                default -> System.out.println("Invalid option");
+
+            try {
+                switch (option) {
+                    case "1" -> printBooks(bookService.getBooksSortedByTitle());
+                    case "2" -> addBook();
+                    case "3" -> printBooks(bookService.getBooksSrotedByAuthor());
+                    case "4" -> findBook();
+                    case "0" -> running = false;
+                    default -> System.out.println("Invalid option");
+                }
+            } catch (BookNotFoundException e) {
+                System.out.println(e.getMessage());
+            } catch (NumberFormatException e) {
+                System.out.println("Please enter a valid number.");
+            } catch (RuntimeException e) {
+                System.out.println("Unexpected error: " + e.getMessage());
             }
         }
     }
 
     private void addBook() {
-        System.out.print("Id: ");
-        int id;
-        try {
-            id = Integer.parseInt(scanner.nextLine());
-        } catch (NumberFormatException e) {
-            System.out.println("Id must be a number");
-            return;
-        }
+
+        Long id = readLong("Id: ");
         System.out.print("Title: ");
         String title = scanner.nextLine();
         System.out.print("Author: ");
@@ -56,21 +59,14 @@ public class BookController {
     }
 
     private void findBook() {
-        System.out.print("Id: ");
-        Long id;
-        try {
-            id = Long.parseLong(scanner.nextLine());
-        } catch (NumberFormatException e) {
-            System.out.println("Id must be a number");
-            return;
-        }
+        Long id = readLong("Id: ");
+        Book b = bookService.getBookById(id);
+        System.out.println(b);
+    }
 
-        try {
-            Book b = bookService.getBookById(id);
-            System.out.println(b);
-        } catch (BookNotFoundException e) {
-            System.out.println(e.getMessage());
-        }
+    private Long readLong(String prompt) {
+        System.out.print(prompt);
+        return Long.parseLong(scanner.nextLine());
     }
 
     private void printBooks(List<Book> books) {
