@@ -1,10 +1,12 @@
 package com.miguel.librarybookings.app;
 
 import java.util.List;
+import java.util.Map;
 import java.util.Scanner;
 
 import com.miguel.librarybookings.exception.BookNotFoundException;
 import com.miguel.librarybookings.model.Book;
+import com.miguel.librarybookings.model.BookStatus;
 import com.miguel.librarybookings.service.BookService;
 
 public class BookController {
@@ -26,6 +28,7 @@ public class BookController {
             System.out.println("4) Find book by id");
             System.out.println("5) Search by author");
             System.out.println("6) List Authors");
+            System.out.println("7) Reports");
             System.out.println("0) Exit");
             System.out.print("> ");
             String option = scanner.nextLine();
@@ -38,6 +41,7 @@ public class BookController {
                     case "4" -> findBook();
                     case "5" -> searchByAuthor();
                     case "6" -> bookService.getAuthors().forEach(System.out::println);
+                    case "7" -> reports();
                     case "0" -> running = false;
                     default -> System.out.println("Invalid option");
                 }
@@ -86,5 +90,14 @@ public class BookController {
         } else {
             books.forEach(System.out::println);
         }
+    }
+
+    private void reports() {
+        Map<String, Long> booksByAuthor = bookService.countBooksByAuthor();
+        Map<BookStatus, Long> booksByStatus = bookService.countBooksByStatus();
+        System.out.println("Books per author:");
+        booksByAuthor.forEach((key, value) -> System.out.println(" " + key + ": " + value));
+        System.out.println("Books by status:");
+        booksByStatus.forEach((key, value) -> System.out.println(" " + key + ": " + value));
     }
 }

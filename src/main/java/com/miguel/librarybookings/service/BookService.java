@@ -2,10 +2,14 @@ package com.miguel.librarybookings.service;
 
 import java.util.Comparator;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
+import java.util.TreeMap;
+import java.util.stream.Collectors;
 
 import com.miguel.librarybookings.exception.BookNotFoundException;
 import com.miguel.librarybookings.model.Book;
+import com.miguel.librarybookings.model.BookStatus;
 import com.miguel.librarybookings.repository.BookRepository;
 
 public class BookService {
@@ -53,4 +57,14 @@ public class BookService {
     public List<String> getAuthors() {
         return getBooksSortedByAuthor().stream().map(Book::getAuthor).distinct().toList();
     }
+
+    public Map<String, Long> countBooksByAuthor() {
+        return getBooksSortedByAuthor().stream()
+                .collect(Collectors.groupingBy(Book::getAuthor, TreeMap::new, Collectors.counting()));
+    }
+
+    public Map<BookStatus, Long> countBooksByStatus() {
+        return getAllBooks().stream().collect(Collectors.groupingBy(Book::getStatus, Collectors.counting()));
+    }
+
 }

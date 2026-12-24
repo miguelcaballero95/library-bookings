@@ -55,8 +55,3 @@ public class Book implements Comparable<Book> {
         return this.title.compareTo(o.title);
     }
 }
-
-enum BookStatus {
-    AVAILABLE,
-    BOOKED
-}
