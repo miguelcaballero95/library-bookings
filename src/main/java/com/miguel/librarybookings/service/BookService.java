@@ -1,6 +1,7 @@
 package com.miguel.librarybookings.service;
 
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 import java.util.function.Predicate;
 
@@ -30,9 +31,10 @@ public class BookService {
         return sortedBooks;
     }
 
-    public List<Book> getBooksSrotedByAuthor() {
+    public List<Book> getBooksSortedByAuthor() {
         List<Book> sortedBooks = new ArrayList<>(this.getAllBooks());
-        sortedBooks.sort((a, b) -> a.getAuthor().compareTo(b.getAuthor()));
+        sortedBooks.sort(
+                Comparator.comparing(Book::getAuthor, String.CASE_INSENSITIVE_ORDER).thenComparing(Book::getTitle));
         return sortedBooks;
     }
 

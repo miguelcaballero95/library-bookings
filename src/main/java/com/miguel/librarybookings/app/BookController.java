@@ -33,7 +33,7 @@ public class BookController {
                 switch (option) {
                     case "1" -> printBooks(bookService.getBooksSortedByTitle());
                     case "2" -> addBook();
-                    case "3" -> printBooks(bookService.getBooksSrotedByAuthor());
+                    case "3" -> printBooks(bookService.getBooksSortedByAuthor());
                     case "4" -> findBook();
                     case "5" -> searchByAuthor();
                     case "0" -> running = false;
@@ -70,12 +70,7 @@ public class BookController {
         System.out.print("Author contains: ");
         String author = scanner.nextLine();
         List<Book> books = bookService.searchByAuthor(author);
-        if (books.isEmpty()) {
-            System.out.println("No books found.");
-        } else {
-            printBooks(books);
-        }
-
+        printBooks(books);
     }
 
     private Long readLong(String prompt) {
@@ -84,8 +79,10 @@ public class BookController {
     }
 
     private void printBooks(List<Book> books) {
-        for (Book book : books) {
-            System.out.println(book);
+        if (books.isEmpty()) {
+            System.out.println("No books found");
+        } else {
+            books.forEach(System.out::println);
         }
     }
 }

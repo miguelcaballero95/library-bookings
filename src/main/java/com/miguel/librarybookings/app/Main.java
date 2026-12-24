@@ -14,11 +14,11 @@ public class Main {
         BookService bookService = new BookService(bookRepository);
         BookController bookController = new BookController(bookService);
 
-        Book book1 = new Book(0, "Clean Code", "Robert C. Martin");
-        Book book2 = new Book(1, "Effective Java", "Joshua Bloch");
-
-        bookService.addBook(book1);
-        bookService.addBook(book2);
+        bookService.addBook(new Book(1, "Clean Code", "Robert C. Martin"));
+        bookService.addBook(new Book(2, "Effective Java", "Joshua Bloch"));
+        bookService.addBook(new Book(3, "Refactoring", "Martin Fowler"));
+        bookService.addBook(new Book(4, "Patterns of Enterprise Application Architecture", "Martin Fowler"));
+        bookService.addBook(new Book(5, "Domain-Driven Design", "Eric Evans"));
 
         bookController.run();
 
