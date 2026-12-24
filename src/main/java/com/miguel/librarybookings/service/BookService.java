@@ -1,9 +1,8 @@
 package com.miguel.librarybookings.service;
 
-import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
-import java.util.function.Predicate;
+import java.util.Optional;
 
 import com.miguel.librarybookings.exception.BookNotFoundException;
 import com.miguel.librarybookings.model.Book;
@@ -26,40 +25,32 @@ public class BookService {
     }
 
     public List<Book> getBooksSortedByTitle() {
-        List<Book> sortedBooks = new ArrayList<>(this.getAllBooks());
-        sortedBooks.sort(null);
-        return sortedBooks;
+        return getAllBooks().stream().sorted().toList();
     }
 
     public List<Book> getBooksSortedByAuthor() {
-        List<Book> sortedBooks = new ArrayList<>(this.getAllBooks());
-        sortedBooks.sort(
-                Comparator.comparing(Book::getAuthor, String.CASE_INSENSITIVE_ORDER).thenComparing(Book::getTitle));
-        return sortedBooks;
+        return getAllBooks().stream().sorted(
+                Comparator.comparing(Book::getAuthor, String.CASE_INSENSITIVE_ORDER).thenComparing(Book::getTitle))
+                .toList();
     }
 
     public Book getBookById(Long id) {
-        for (Book b : bookRepository.findAll()) {
-            if (b.getId() == id) {
-                return b;
-            }
+
+        Optional<Book> book = getAllBooks().stream().filter(b -> b.getId() == id).findFirst();
+
+        if (book.isEmpty()) {
+            throw new BookNotFoundException(id);
         }
 
-        throw new BookNotFoundException(id);
+        return book.get();
     }
 
     public List<Book> searchByAuthor(String text) {
-        return filter(b -> b.getAuthor().toLowerCase().contains(text.toLowerCase()));
+        return getAllBooks().stream().filter(b -> b.getAuthor().toLowerCase().contains(text.toLowerCase()))
+                .toList();
     }
 
-    private List<Book> filter(Predicate<Book> condition) {
-        List<Book> books = new ArrayList<>();
-        for (Book b : getAllBooks()) {
-            if (condition.test(b)) {
-                books.add(b);
-            }
-        }
-        return books;
-
+    public List<String> getAuthors() {
+        return getBooksSortedByAuthor().stream().map(Book::getAuthor).distinct().toList();
     }
 }

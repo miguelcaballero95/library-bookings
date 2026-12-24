@@ -25,6 +25,7 @@ public class BookController {
             System.out.println("3) List books by author");
             System.out.println("4) Find book by id");
             System.out.println("5) Search by author");
+            System.out.println("6) List Authors");
             System.out.println("0) Exit");
             System.out.print("> ");
             String option = scanner.nextLine();
@@ -36,6 +37,7 @@ public class BookController {
                     case "3" -> printBooks(bookService.getBooksSortedByAuthor());
                     case "4" -> findBook();
                     case "5" -> searchByAuthor();
+                    case "6" -> bookService.getAuthors().forEach(System.out::println);
                     case "0" -> running = false;
                     default -> System.out.println("Invalid option");
                 }
