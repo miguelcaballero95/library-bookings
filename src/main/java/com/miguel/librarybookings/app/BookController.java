@@ -24,6 +24,7 @@ public class BookController {
             System.out.println("2) Add book");
             System.out.println("3) List books by author");
             System.out.println("4) Find book by id");
+            System.out.println("5) Search by author");
             System.out.println("0) Exit");
             System.out.print("> ");
             String option = scanner.nextLine();
@@ -34,6 +35,7 @@ public class BookController {
                     case "2" -> addBook();
                     case "3" -> printBooks(bookService.getBooksSrotedByAuthor());
                     case "4" -> findBook();
+                    case "5" -> searchByAuthor();
                     case "0" -> running = false;
                     default -> System.out.println("Invalid option");
                 }
@@ -62,6 +64,18 @@ public class BookController {
         Long id = readLong("Id: ");
         Book b = bookService.getBookById(id);
         System.out.println(b);
+    }
+
+    private void searchByAuthor() {
+        System.out.print("Author contains: ");
+        String author = scanner.nextLine();
+        List<Book> books = bookService.searchByAuthor(author);
+        if (books.isEmpty()) {
+            System.out.println("No books found.");
+        } else {
+            printBooks(books);
+        }
+
     }
 
     private Long readLong(String prompt) {

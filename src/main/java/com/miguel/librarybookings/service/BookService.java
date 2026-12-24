@@ -2,6 +2,7 @@ package com.miguel.librarybookings.service;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.function.Predicate;
 
 import com.miguel.librarybookings.exception.BookNotFoundException;
 import com.miguel.librarybookings.model.Book;
@@ -31,7 +32,7 @@ public class BookService {
 
     public List<Book> getBooksSrotedByAuthor() {
         List<Book> sortedBooks = new ArrayList<>(this.getAllBooks());
-        sortedBooks.sort(new BookAuthorComparator());
+        sortedBooks.sort((a, b) -> a.getAuthor().compareTo(b.getAuthor()));
         return sortedBooks;
     }
 
@@ -43,5 +44,20 @@ public class BookService {
         }
 
         throw new BookNotFoundException(id);
+    }
+
+    public List<Book> searchByAuthor(String text) {
+        return filter(b -> b.getAuthor().toLowerCase().contains(text.toLowerCase()));
+    }
+
+    private List<Book> filter(Predicate<Book> condition) {
+        List<Book> books = new ArrayList<>();
+        for (Book b : getAllBooks()) {
+            if (condition.test(b)) {
+                books.add(b);
+            }
+        }
+        return books;
+
     }
 }
