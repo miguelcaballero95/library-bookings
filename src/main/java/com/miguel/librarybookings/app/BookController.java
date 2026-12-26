@@ -5,18 +5,22 @@ import java.util.Map;
 import java.util.Scanner;
 
 import com.miguel.librarybookings.exception.BookNotFoundException;
+import com.miguel.librarybookings.exception.BookUnavailableException;
 import com.miguel.librarybookings.exception.ValidationException;
 import com.miguel.librarybookings.model.Book;
 import com.miguel.librarybookings.model.BookStatus;
 import com.miguel.librarybookings.service.BookService;
+import com.miguel.librarybookings.service.BookingService;
 
 public class BookController {
 
     private final BookService bookService;
+    private final BookingService bookingService;
     private final Scanner scanner = new Scanner(System.in);
 
-    public BookController(BookService bookService) {
+    public BookController(BookService bookService, BookingService bookingService) {
         this.bookService = bookService;
+        this.bookingService = bookingService;
     }
 
     public void run() {
@@ -30,6 +34,7 @@ public class BookController {
             System.out.println("5) Search by author");
             System.out.println("6) List Authors");
             System.out.println("7) Reports");
+            System.out.println("8) Borrow book");
             System.out.println("0) Exit");
             System.out.print("> ");
             String option = scanner.nextLine();
@@ -43,6 +48,7 @@ public class BookController {
                     case "5" -> searchByAuthor();
                     case "6" -> bookService.getAuthors().forEach(System.out::println);
                     case "7" -> reports();
+                    case "8" -> borrowBook();
                     case "0" -> running = false;
                     default -> System.out.println("Invalid option");
                 }
@@ -51,6 +57,8 @@ public class BookController {
             } catch (NumberFormatException e) {
                 System.out.println("Please enter a valid number.");
             } catch (ValidationException e) {
+                System.out.println(e.getMessage());
+            } catch (BookUnavailableException e) {
                 System.out.println(e.getMessage());
             } catch (RuntimeException e) {
                 System.out.println("Unexpected error: " + e.getMessage());
@@ -102,5 +110,11 @@ public class BookController {
         booksByAuthor.forEach((key, value) -> System.out.println(" " + key + ": " + value));
         System.out.println("Books by status:");
         booksByStatus.forEach((key, value) -> System.out.println(" " + key + ": " + value));
+    }
+
+    private void borrowBook() {
+        Long bookId = readLong("Book id: ");
+        Long memberId = readLong("Member id: ");
+        System.out.println(this.bookingService.borrowBook(bookId, memberId));
     }
 }
