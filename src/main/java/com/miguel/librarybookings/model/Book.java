@@ -14,11 +14,15 @@ public class Book implements Comparable<Book> {
     private final String author;
     private BookStatus status;
 
-    public Book(long id, String title, String author) {
+    public Book(long id, String title, String author, BookStatus status) {
         this.id = id;
         this.title = title;
         this.author = author;
-        this.status = BookStatus.AVAILABLE;
+        this.status = status;
+    }
+
+    public Book(long id, String title, String author) {
+        this(id, title, author, BookStatus.AVAILABLE);
     }
 
     public long getId() {
