@@ -3,7 +3,6 @@ package com.miguel.librarybookings.service;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
-import java.util.Optional;
 import java.util.TreeMap;
 import java.util.stream.Collectors;
 
@@ -39,14 +38,8 @@ public class BookService {
     }
 
     public Book getBookById(Long id) {
-
-        Optional<Book> book = getAllBooks().stream().filter(b -> b.getId() == id).findFirst();
-
-        if (book.isEmpty()) {
-            throw new BookNotFoundException(id);
-        }
-
-        return book.get();
+        return getAllBooks().stream().filter(b -> b.getId() == id).findFirst()
+                .orElseThrow(() -> new BookNotFoundException(id));
     }
 
     public List<Book> searchByAuthor(String text) {
