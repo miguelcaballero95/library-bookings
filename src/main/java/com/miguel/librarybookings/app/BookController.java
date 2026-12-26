@@ -5,6 +5,7 @@ import java.util.Map;
 import java.util.Scanner;
 
 import com.miguel.librarybookings.exception.BookNotFoundException;
+import com.miguel.librarybookings.exception.ValidationException;
 import com.miguel.librarybookings.model.Book;
 import com.miguel.librarybookings.model.BookStatus;
 import com.miguel.librarybookings.service.BookService;
@@ -49,6 +50,8 @@ public class BookController {
                 System.out.println(e.getMessage());
             } catch (NumberFormatException e) {
                 System.out.println("Please enter a valid number.");
+            } catch (ValidationException e) {
+                System.out.println(e.getMessage());
             } catch (RuntimeException e) {
                 System.out.println("Unexpected error: " + e.getMessage());
             }

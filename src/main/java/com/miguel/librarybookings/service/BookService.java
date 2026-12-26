@@ -10,6 +10,7 @@ import com.miguel.librarybookings.exception.BookNotFoundException;
 import com.miguel.librarybookings.model.Book;
 import com.miguel.librarybookings.model.BookStatus;
 import com.miguel.librarybookings.repository.BookRepository;
+import com.miguel.librarybookings.validation.Validator;
 
 public class BookService {
 
@@ -20,6 +21,7 @@ public class BookService {
     }
 
     public void addBook(Book book) {
+        Validator.validate(book);
         bookRepository.save(book);
     }
 

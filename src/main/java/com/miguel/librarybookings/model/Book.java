@@ -2,9 +2,15 @@ package com.miguel.librarybookings.model;
 
 import java.util.Objects;
 
+import com.miguel.librarybookings.validation.NotBlank;
+
 public class Book implements Comparable<Book> {
     private final long id;
+
+    @NotBlank
     private final String title;
+
+    @NotBlank
     private final String author;
     private BookStatus status;
 
