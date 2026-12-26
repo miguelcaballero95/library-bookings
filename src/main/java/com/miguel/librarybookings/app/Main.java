@@ -1,5 +1,6 @@
 package com.miguel.librarybookings.app;
 
+import com.miguel.librarybookings.config.AppConfig;
 import com.miguel.librarybookings.database.ConnectionFactory;
 import com.miguel.librarybookings.repository.BookRepository;
 import com.miguel.librarybookings.repository.BookingRepository;
@@ -13,9 +14,11 @@ public class Main {
     public static void main(String[] args) {
         System.out.println("LibraryBookings is running");
 
-        ConnectionFactory connectionFactory = new ConnectionFactory("jdbc:postgresql://localhost:5432/library",
-                "postgres",
-                "postgres");
+        AppConfig appConfig = new AppConfig();
+
+        ConnectionFactory connectionFactory = new ConnectionFactory(appConfig.get("db.url"),
+                appConfig.get("db.user"),
+                appConfig.get("db.password"));
 
         BookRepository bookRepository = new LoggingBookRepository(new JdbcBookRepository(connectionFactory));
         BookService bookService = new BookService(bookRepository);
